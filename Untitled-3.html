@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo com && (AND)</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #f0f8ff; }
+        input, button { padding: 12px; margin: 10px; font-size: 16px; }
+        button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Exemplo com && (E)</h1>
+    <p>Para dirigir você precisa ter 18 anos <strong>E</strong> ter habilitação.</p>
+
+    <input type="number" id="idade" placeholder="Digite sua idade" style="width:200px"><br>
+    <input type="checkbox" id="habilitacao"> Tenho habilitação<br><br>
+
+    <button onclick="verificarAnd()">Verificar</button>
+
+    <p id="resultado" style="font-size: 20px; margin-top: 20px;"></p>
+
+    <script>
+        function verificarAnd() {
+            let idade = document.getElementById("idade").value;
+            let temHabilitacao = document.getElementById("habilitacao").checked;
+
+            // Usando &&
+            if (idade >= 18 && temHabilitacao) {
+                document.getElementById("resultado").innerHTML = " Pode dirigir!";
+                document.getElementById("resultado").style.color = "green";
+            } else {
+                document.getElementById("resultado").innerHTML = " Não pode dirigir.";
+                document.getElementById("resultado").style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
